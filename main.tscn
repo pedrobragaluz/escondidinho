@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://bu23m6jxml2xu"]
+
+[ext_resource type="Script" uid="uid://bhc8r6rdj1eiu" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bvj5v6tlb60wg" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://uswlpnq3rbwf" path="res://icon.svg" id="3_h2yge"]
+[ext_resource type="AudioStream" uid="uid://btft3s6wjonvs" path="res://hitHurt.wav" id="4_lquwl"]
+[ext_resource type="AudioStream" uid="uid://dgx16ec1tvq17" path="res://powerUp.wav" id="5_7mycd"]
+
+[node name="Main" type="Node2D" unique_id=1450932483]
+position = Vector2(111, 90)
+script = ExtResource("1_0xm2m")
+
+[node name="Player" parent="." unique_id=1052279136 instance=ExtResource("1_ig7tw")]
+position = Vector2(471, 361)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=658435298]
+wait_time = 1.5
+autostart = true
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=1446590611]
+process_mode = 3
+
+[node name="ScoreLabel" type="Label" parent="Hud" unique_id=1254188131]
+unique_name_in_owner = true
+anchors_preset = -1
+offset_left = 18.0
+offset_top = 40.0
+offset_right = 101.0
+offset_bottom = 79.0
+theme_override_font_sizes/font_size = 22
+text = "VIDA"
+
+[node name="HealthLabel" type="Label" parent="Hud" unique_id=1205266388]
+unique_name_in_owner = true
+offset_left = 19.0
+offset_top = 14.0
+offset_right = 119.0
+offset_bottom = 37.0
+theme_override_font_sizes/font_size = 22
+text = "PONTUAÇÃO"
+
+[node name="HighScoreLabel" type="Label" parent="Hud" unique_id=1630556491]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="UpgradePanel" type="PanelContainer" parent="Hud" unique_id=6670692]
+unique_name_in_owner = true
+visible = false
+offset_left = 324.0
+offset_top = 196.0
+offset_right = 842.0
+offset_bottom = 324.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Hud/UpgradePanel" unique_id=1239937880]
+layout_mode = 2
+
+[node name="DamageButton" type="Button" parent="Hud/UpgradePanel/VBoxContainer" unique_id=1773024482]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "+1 Dano"
+
+[node name="FireButton" type="Button" parent="Hud/UpgradePanel/VBoxContainer" unique_id=1070233571]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Tiro mais rápido"
+
+[node name="SpeedButton" type="Button" parent="Hud/UpgradePanel/VBoxContainer" unique_id=1778799310]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Mais velocidade"
+
+[node name="LifeButton" type="Button" parent="Hud/UpgradePanel/VBoxContainer" unique_id=132118337]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "+1 Vida"
+
+[node name="EndPanel" type="PanelContainer" parent="Hud" unique_id=263798653]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -57.0
+offset_top = -64.5
+offset_right = 57.0
+offset_bottom = 64.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Hud/EndPanel" unique_id=228102259]
+layout_mode = 2
+
+[node name="EndTitle" type="Label" parent="Hud/EndPanel/VBoxContainer" unique_id=923347970]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "																				"
+horizontal_alignment = 1
+
+[node name="EndMessage" type="Label" parent="Hud/EndPanel/VBoxContainer" unique_id=1454497359]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RestartButton" type="Button" parent="Hud/EndPanel/VBoxContainer" unique_id=95465410]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Jogar de novo"
+
+[node name="Floor" type="Sprite2D" parent="." unique_id=954377231]
+modulate = Color(0.15686275, 0.15686275, 0.15686275, 1)
+z_index = -10
+texture_repeat = 2
+texture = ExtResource("3_h2yge")
+region_enabled = true
+region_rect = Rect2(0, 0, 6000, 6000)
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=1647235181]
+stream = ExtResource("4_lquwl")
+max_polyphony = 6
+
+[node name="UpgradeSound" type="AudioStreamPlayer2D" parent="." unique_id=2089686772]
+stream = ExtResource("5_7mycd")
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
